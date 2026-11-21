@@ -4,7 +4,32 @@
     <li>Writable signals provide an API for updating their values directly.</li>
     <li>
       You create writable signals by calling the <code>signal</code> function with the signal's
-      initial value:
+      initial value.
+    </li>
+    <li>To change the value of a writable signal, either <code>.set()</code> it directly.</li>
+    <li>
+      Or use the <code>.update()</code> method to update the value based on the current value.
+    </li>
+    <li>Writable signals have the type <code>WritableSignal&lt;T&gt;</code>.</li>
+    <li>
+      <code>WritableSignal&lt;T&gt;</code>provides an <code>asReadonly()</code> method to convert it
+      to a readonly signal. This is useful for exposing a signal to consumers without allowing them
+      to modify it.
+    </li>
+    <li>
+      The readonly signal reflects any changes made to the original writable signal, but cannot be
+      modified using <code>.set()</code> or <code>.update()</code> methods.
     </li>
   </ul>
+
+  <blockquote>
+    <p>
+      The readonly signals do not have any built-in mechanism that would prevent deep-mutation of
+      their value..
+    </p>
+  </blockquote>
+  <!-- <pre><code>{{ writableSignal }}</code></pre> -->
+</section>
+<section class="demo">
+  <app-awesome-counter />
 </section>
