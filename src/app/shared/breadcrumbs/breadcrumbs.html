@@ -2,7 +2,7 @@
   <nav aria-label="Breadcrumb">
     <ol>
       @for (crumb of crumbs(); track crumb.url; let last = $last) {
-        <li>
+        <li class="crumb-item" aria-current="@if (last) {page} @else {false}">
           @if (last) {
             <span aria-current="page">{{ crumb.label }}</span>
           } @else {

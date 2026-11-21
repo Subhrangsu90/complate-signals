@@ -24,7 +24,7 @@
 <nav aria-label="Chapters">
   <ul class="chips">
     @for (chapter of chapters; track chapter.slug) {
-      <li>
+      <li class="chip-item">
         <a class="chip" [routerLink]="['/', chapter.slug]">
           <span class="chip-num">{{ chapter.number }}</span>
           <span>{{ chapter.title }}</span>
