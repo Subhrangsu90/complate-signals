@@ -1,0 +1,333 @@
+/*
+ * Reusable blog / practice components. All opt-in via class names.
+ */
+
+/* ---------- Article wrapper ---------- */
+
+/* <article class="prose"> keeps paragraphs at a readable width */
+.prose {
+  max-width: var(--measure);
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+/* ---------- Callouts ----------
+ * <aside class="callout callout-tip">
+ *   <p class="callout-title">Tip</p>
+ *   <p>…</p>
+ * </aside>
+ */
+.callout {
+  --c: var(--muted);
+
+  margin: 0 0 1.25rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--c) 30%, var(--border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--c) 7%, var(--surface));
+  font-size: 0.9375rem;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.callout-title {
+  margin: 0 0 0.25rem;
+  color: var(--c);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.callout-note {
+  --c: var(--info);
+}
+
+.callout-tip {
+  --c: var(--success);
+}
+
+.callout-warning {
+  --c: var(--warning);
+}
+
+.callout-danger {
+  --c: var(--danger);
+}
+
+/* ---------- Live demo / practice box ----------
+ * <section class="demo">
+ *   <p class="demo-title">Try it</p>
+ *   …controls…
+ * </section>
+ */
+.demo {
+  margin: 0 0 1.25rem;
+  padding: 1.25rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.demo-title {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Big readable value inside a demo: <output class="value">{{ count() }}</output> */
+.value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* ---------- Console-style log ----------
+ * <ol class="log"><li>count changed → 4</li></ol>
+ */
+.log {
+  max-height: 14rem;
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 0.125rem 0.875rem;
+  }
+
+  li+li {
+    border-top: 1px solid var(--border);
+  }
+
+  &:empty::before {
+    content: 'No output yet';
+    display: block;
+    padding: 0.125rem 0.875rem;
+    color: var(--muted);
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    opacity 150ms;
+
+  &:hover {
+    background: var(--chip-hover);
+    border-color: var(--border-strong);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+
+  &:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    opacity: 0.88;
+  }
+}
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.btn-danger {
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--border));
+  color: var(--danger);
+
+  &:hover {
+    border-color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  }
+}
+
+.btn-sm {
+  height: 1.875rem;
+  padding: 0 0.625rem;
+  font-size: 0.8125rem;
+}
+
+.btn-icon {
+  width: 2.25rem;
+  padding: 0;
+}
+
+/* ---------- Form field ----------
+ * <div class="field">
+ *   <label for="name">Name</label>
+ *   <input id="name" />
+ *   <p class="hint">Shown in the greeting</p>
+ * </div>
+ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-bottom: 1rem;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.error-text {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.8125rem;
+}
+
+:where(input, select, textarea)[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+/* Checkbox / radio with its label on one line */
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.card-title {
+  margin: 0 0 0.375rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ---------- Badge ---------- */
+
+.badge {
+  --c: var(--muted);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--c) 35%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 10%, var(--surface));
+  color: var(--c);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+
+.badge-info {
+  --c: var(--info);
+}
+
+.badge-success {
+  --c: var(--success);
+}
+
+.badge-warning {
+  --c: var(--warning);
+}
+
+.badge-danger {
+  --c: var(--danger);
+}
+
+/* ---------- Table wrapper (horizontal scroll on small screens) ---------- */
+
+.table-wrap {
+  margin: 0 0 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  table {
+    margin: 0;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+/* ---------- Comparison: two panes side by side (e.g. before / after) ---------- */
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+
+  >* {
+    min-width: 0;
+    margin: 0;
+  }
+}

@@ -1,0 +1,224 @@
+<article class="prose">
+  <h6>Reference</h6>
+  <h1>Style guide</h1>
+  <p class="lead">
+    Every global style for writing chapters. Plain HTML elements are styled automatically; the
+    rest are opt-in classes from <code>src/styles/</code>.
+  </p>
+
+  <!-- ================= Typography ================= -->
+  <h2 id="typography">Typography</h2>
+  <p>
+    Body text is set for long reading. Use <strong>strong</strong> for emphasis,
+    <em>em</em> for nuance, <a href="https://angular.dev/guide/signals">plain links</a> that
+    underline on hover, <mark>mark</mark> to highlight, and <kbd>Ctrl</kbd> + <kbd>S</kbd> for
+    keys. Inline code looks like <code>signal(0)</code>.
+  </p>
+
+  <h3>Heading level 3</h3>
+  <h4>Heading level 4</h4>
+  <h5>Heading level 5, a muted subtitle</h5>
+  <h6>Heading level 6, an eyebrow label</h6>
+
+  <ul>
+    <li>Unordered list item</li>
+    <li>
+      Another item with a nested list
+      <ul>
+        <li>Nested item</li>
+      </ul>
+    </li>
+  </ul>
+
+  <ol>
+    <li>Create a signal</li>
+    <li>Read it by calling it</li>
+    <li>Update it with <code>set</code> or <code>update</code></li>
+  </ol>
+
+  <blockquote>
+    <p>A signal is a wrapper around a value that notifies interested consumers when that value
+      changes.</p>
+  </blockquote>
+
+  <hr />
+
+  <!-- ================= Code ================= -->
+  <h2 id="code">Code</h2>
+  <p>A titled code block. Put the code in a TS string and bind it:</p>
+
+  <figure class="code-block">
+    <figcaption>counter.ts <span class="lang">ts</span></figcaption>
+    <pre><code>{{ counterSnippet }}</code></pre>
+  </figure>
+
+  <p>Markup for that block:</p>
+  <pre><code>{{ codeBlockMarkup }}</code></pre>
+
+  <h3>Before / after</h3>
+  <div class="compare">
+    <figure class="code-block">
+      <figcaption>Before <span class="badge badge-danger">mutable field</span></figcaption>
+      <pre><code>{{ beforeSnippet }}</code></pre>
+    </figure>
+    <figure class="code-block">
+      <figcaption>After <span class="badge badge-success">signal</span></figcaption>
+      <pre><code>{{ afterSnippet }}</code></pre>
+    </figure>
+  </div>
+
+  <h3>Diff lines and highlights</h3>
+  <pre><code><span class="line-del">this.count++;</span>
+<span class="line-add">this.count.update((n) =&gt; n + 1);</span>
+console.log(<mark>this.count()</mark>);</code></pre>
+
+  <h3>Syntax tokens</h3>
+  <p>
+    Token classes match <a href="https://prismjs.com">Prism</a>, so a highlighter can be added later
+    without new CSS. You can also wrap tokens by hand:
+  </p>
+  <pre><code><span class="token keyword">const</span> count <span class="token operator">=</span> <span class="token function">signal</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">);</span> <span class="token comment">// writable</span></code></pre>
+
+  <!-- ================= Callouts ================= -->
+  <h2 id="callouts">Callouts</h2>
+
+  <aside class="callout callout-note">
+    <p class="callout-title">Note</p>
+    <p>Signals are synchronous: reading one always returns its current value.</p>
+  </aside>
+  <aside class="callout callout-tip">
+    <p class="callout-title">Tip</p>
+    <p>Prefer <code>update</code> when the new value depends on the old one.</p>
+  </aside>
+  <aside class="callout callout-warning">
+    <p class="callout-title">Warning</p>
+    <p>Don't mutate an object inside a signal. Set a new object instead.</p>
+  </aside>
+  <aside class="callout callout-danger">
+    <p class="callout-title">Danger</p>
+    <p>Writing to a signal inside <code>computed</code> throws an error.</p>
+  </aside>
+
+  <pre><code>{{ calloutMarkup }}</code></pre>
+
+  <!-- ================= Practice ================= -->
+  <h2 id="practice">Practice: live demo</h2>
+
+  <section class="demo">
+    <p class="demo-title">Try it</p>
+
+    <div class="grid" style="--min: 10rem">
+      <div>
+        <span class="muted text-sm">count()</span>
+        <output class="value">{{ count() }}</output>
+      </div>
+      <div>
+        <span class="muted text-sm">doubled()</span>
+        <output class="value">{{ doubled() }}</output>
+      </div>
+    </div>
+
+    <div class="row" style="margin-block: 1rem">
+      <button type="button" class="btn btn-primary" (click)="increment()">Increment</button>
+      <button type="button" class="btn" (click)="reset()">Reset</button>
+      <button type="button" class="btn btn-ghost" disabled>Disabled</button>
+    </div>
+
+    <ol class="log" aria-live="polite">
+      @for (entry of log(); track $index) {
+        <li>{{ entry }}</li>
+      }
+    </ol>
+  </section>
+
+  <h3>Buttons</h3>
+  <div class="row" style="margin-bottom: 1.25rem">
+    <button type="button" class="btn btn-primary">Primary</button>
+    <button type="button" class="btn">Default</button>
+    <button type="button" class="btn btn-ghost">Ghost</button>
+    <button type="button" class="btn btn-danger">Danger</button>
+    <button type="button" class="btn btn-sm">Small</button>
+  </div>
+
+  <h3>Form fields</h3>
+  <section class="demo">
+    <div class="field">
+      <label for="sg-name">Name</label>
+      <input
+        id="sg-name"
+        #nameInput
+        placeholder="Type to update the signal"
+        [value]="name()"
+        (input)="name.set(nameInput.value)"
+      />
+      <p class="hint">Bound to <code>name</code>, a writable signal.</p>
+    </div>
+    <div class="field">
+      <label for="sg-level">Level</label>
+      <select id="sg-level">
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sg-notes">Notes</label>
+      <textarea id="sg-notes" placeholder="Anything else…"></textarea>
+    </div>
+    <div class="field">
+      <label for="sg-bad">Invalid input</label>
+      <input id="sg-bad" aria-invalid="true" aria-describedby="sg-bad-err" value="-1" />
+      <p class="error-text" id="sg-bad-err">Must be a positive number.</p>
+    </div>
+    <label class="check"><input type="checkbox" checked /> Remember me</label>
+    <p class="mb-0" style="margin-top: 1rem">Hello, <strong>{{ name() || 'stranger' }}</strong>!</p>
+  </section>
+
+  <!-- ================= Data ================= -->
+  <h2 id="data">Tables, cards and badges</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>API</th>
+          <th>Kind</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>signal()</code></td>
+          <td><span class="badge badge-info">writable</span></td>
+          <td>Holds a value you can set and update.</td>
+        </tr>
+        <tr>
+          <td><code>computed()</code></td>
+          <td><span class="badge badge-success">read-only</span></td>
+          <td>Derives a value from other signals.</td>
+        </tr>
+        <tr>
+          <td><code>effect()</code></td>
+          <td><span class="badge badge-warning">side effect</span></td>
+          <td>Runs code when the signals it reads change.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid" style="margin-bottom: 1.25rem">
+    <div class="card">
+      <p class="card-title">Card title</p>
+      <p class="muted text-sm">Use cards to group a concept, an exercise, or a summary.</p>
+    </div>
+    <div class="card">
+      <p class="card-title">Exercise <span class="badge">5 min</span></p>
+      <p class="muted text-sm">Make <code>doubled</code> triple instead.</p>
+    </div>
+  </div>
+
+  <details>
+    <summary>Show the solution</summary>
+    <pre><code>const tripled = computed(() =&gt; count() * 3);</code></pre>
+  </details>
+</article>

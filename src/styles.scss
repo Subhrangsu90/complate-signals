@@ -1,1 +1,6 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles. See /style-guide in the app for every piece in use. */
+@use 'styles/tokens';
+@use 'styles/base';
+@use 'styles/code';
+@use 'styles/components';
+@use 'styles/utilities';

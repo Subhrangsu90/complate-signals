@@ -1,0 +1,35 @@
+<section class="hero">
+  <p class="eyebrow">{{ chapters.length }} chapters</p>
+  <h1>Angular Signals</h1>
+  <h5>An introduction to Angular Signals</h5>
+
+  <ul>
+    <li>Signals are a new way to manage state in Angular applications.</li>
+    <li>They provide a more efficient and predictable way to handle reactive data.</li>
+    <li>
+      A Signal is a wrapper around a value that can be read and written to, and it provides a way to
+      notify subscribers when the value changes.
+    </li>
+    <li>Signals can contain any value, from primitives to complex data structures.</li>
+    <li>
+      You read a signal's value by calling its getter function, which allows Angular to track where
+      the signal is used.
+    </li>
+    <li>Signals may be either writable or read-only.</li>
+  </ul>
+
+  <p class="lead">Pick a chapter to start.</p>
+</section>
+
+<nav aria-label="Chapters">
+  <ul class="chips">
+    @for (chapter of chapters; track chapter.slug) {
+      <li>
+        <a class="chip" [routerLink]="['/', chapter.slug]">
+          <span class="chip-num">{{ chapter.number }}</span>
+          <span>{{ chapter.title }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
