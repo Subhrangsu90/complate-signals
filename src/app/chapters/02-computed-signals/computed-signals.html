@@ -17,5 +17,13 @@
       Computed signals can be used in templates just like writable signals, and they will
       automatically update when their dependencies change.
     </li>
+    <li>
+      The <code>doubleCount</code> signal depends on the <code>count</code> signal. Whenever
+      <code>count</code> updates, Angular knows that <code>doubleCount</code> needs to update as
+      well.
+    </li>
   </ul>
+</section>
+<section class="demo">
+  <app-awesome-double-counter />
 </section>
